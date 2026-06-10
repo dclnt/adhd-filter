@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "adhd-filter",
-  "description": "Reformat any notes, doc, or pasted conversation into a lossless ADHD-friendly structure (BLUF, callouts, chunking, spaced-rep) without changing a single fact.",
+  "description": "Reformat any notes, doc, or pasted conversation into a lossless ADHD-friendly structure (BLUF, callouts, chunking, ponder prompts) without changing a single fact.",
   "owner": {
     "name": "Daniel Calantes"
   },

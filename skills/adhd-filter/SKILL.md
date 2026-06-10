@@ -1,6 +1,6 @@
 ---
 name: adhd-filter
-description: Reformat any notes, doc, or pasted chat into a lossless ADHD-friendly layout (BLUF, callouts, chunking, spaced-rep). Never adds, removes, paraphrases, or drifts a fact. Trigger on 'adhd-filter'.
+description: Reformat any notes, doc, or pasted chat into a lossless ADHD-friendly layout (BLUF, callouts, chunking, ponder prompts). Never adds, removes, paraphrases, or drifts a fact. Trigger on 'adhd-filter'.
 user-invocable: true
 argument-hint: "<file path | glob | directory | (or paste text directly)>"
 ---
@@ -58,7 +58,7 @@ Before transforming, mentally map the file:
 4. **Identify gotchas/misconceptions/cautions** already present in the content
 5. **Identify practical application notes** already present in the content
 6. **Identify connections between ideas** — only flag links that are already implicit or explicit in the existing content; do not invent new ones
-7. **Draft 3–5 spaced repetition questions** from the content
+7. **Draft 3–5 thoughts-to-ponder prompts** from the content
 
 ---
 
@@ -146,31 +146,31 @@ Callout format:
 
 The callout is placed **after** the passage it summarizes — it is a navigational anchor, not a replacement.
 
-#### 4g. Spaced Rep section (append at end of file, before any `## Related` or `## Cross-Links` sections)
+#### 4g. Thoughts to Ponder section (append at end of file, before any `## Related` or `## Cross-Links` sections)
 
 ```markdown
 ---
 
-## Spaced Rep
+## Thoughts to Ponder
 
-Self-test — answer from memory before checking the article.
+No pressure. Sit with these for a second before you reread.
 
-1. <Question testing the core definition or theorem>
-2. <Question testing a nuance, edge case, or exception>
-3. <Question testing practical application or computation>
-4. <Question testing a common misconception (answer: it's wrong because...)>
-5. <Question testing a cross-concept connection> *(optional — only if a clear connection exists)*
+1. <Gentle nudge toward the core idea>
+2. <A nuance, edge case, or exception worth noticing>
+3. <Where this shows up in practice>
+4. <A common mix-up, framed as "what makes X different from Y?">
+5. <How two ideas in the piece fit together> *(optional — only if that link is already in the text)*
 ```
 
 Rules:
-- Questions derived strictly from article content
-- No questions about facts not in the article
-- Phrase as retrieval prompts (not multiple choice)
-- Do NOT include answers — this is a retrieval cue only
+- Every prompt must be answerable from the article alone. This keeps it lossless.
+- Phrase as open, curious nudges, not a quiz ("What's really going on when...?" not "Define...").
+- Do NOT raise ideas, claims, or connections that are not already in the text.
+- Do NOT include answers. These are cues to sit with, not a test.
 
 #### 4h. Related Concepts section
 
-If the article already has a `## Related Concepts` or `## Cross-Links` section, move it to the very end (after Spaced Rep). Add one-line context notes to each `[[wikilink]]` if not already present:
+If the article already has a `## Related Concepts` or `## Cross-Links` section, move it to the very end (after Thoughts to Ponder). Add one-line context notes to each `[[wikilink]]` if not already present:
 
 ```markdown
 - [[concept-slug]] — <one-line reason for the connection>
@@ -209,7 +209,7 @@ Before writing each transformed file, verify:
 - [ ] All table data from the original is intact
 - [ ] All `[!FIGURE]` callouts from the original are intact
 - [ ] `[!KEY]` callouts contain only content already present in the section
-- [ ] Spaced Rep questions are derivable from the article alone
+- [ ] Thoughts-to-Ponder prompts are answerable from the article alone
 - [ ] Frontmatter fields are all preserved (only `adhd_filtered` and `adhd_filtered_at` added)
 - [ ] Section count in output matches section count in input (G5: no sections dropped)
 - [ ] For each `##` section: content element count (sentences + table rows + list items + callouts) is ≥ count in input
@@ -228,8 +228,8 @@ For pasted text (no source file), return the transformed result inline instead o
 
 ```
 Filtered 2 file(s):
-  ✓ notes/calculus-limits.md   (+BLUF, +3 callouts, +5 spaced-rep Qs)
-  ✓ notes/binary-search.md     (+BLUF, +2 callouts, +4 spaced-rep Qs)
+  ✓ notes/calculus-limits.md   (+BLUF, +3 callouts, +5 ponder prompts)
+  ✓ notes/binary-search.md     (+BLUF, +2 callouts, +4 ponder prompts)
 ```
 
 Terse. No echoing of file contents.
@@ -277,11 +277,11 @@ Terse. No echoing of file contents.
 
 ---
 
-## Spaced Rep
+## Thoughts to Ponder
 
-1. Retrieval question 1
-2. Retrieval question 2
-3. Retrieval question 3
+1. Curious nudge 1
+2. Curious nudge 2
+3. Curious nudge 3
 
 ---
 

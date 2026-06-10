@@ -2,7 +2,7 @@
 
 > A Claude skill that reformats **any notes, doc, or pasted conversation** into a lossless, ADHD-friendly structure that never changes a single fact.
 
-It restructures the *presentation* of your notes (BLUF, callouts, chunking, a spaced-repetition queue) while guaranteeing that every equation, definition, and nuance survives verbatim. The information is identical. Only the layout changes.
+It restructures the *presentation* of your notes (BLUF, callouts, chunking, a Thoughts to Ponder section) while guaranteeing that every equation, definition, and nuance survives verbatim. The information is identical. Only the layout changes.
 
 ---
 
@@ -45,9 +45,9 @@ less than epsilon.
 
 ---
 
-## Spaced Rep
-1. State the epsilon-delta condition from memory.
-2. What role does delta play relative to epsilon?
+## Thoughts to Ponder
+1. What's really being pinned down when we say "for every epsilon, there's a delta"?
+2. What would change if delta didn't depend on epsilon?
 ```
 
 Same facts. Easier to land.
@@ -108,7 +108,7 @@ Filtered files get `adhd_filtered: true` in their frontmatter and are skipped on
 | `[!KEY]` / `[!CAUTION]` / `[!TIP]` / `[!INSIGHT]` | Navigational anchors for facts, gotchas, tips, and connections |
 | Bolded lead sentences | Fast scanning |
 | Paragraph chunking + list→table | Less visual density |
-| `## Spaced Rep` | 3–5 retrieval questions from the content |
+| `## Thoughts to Ponder` | 3–5 curiosity prompts, all answerable from the content |
 
 ---
 
